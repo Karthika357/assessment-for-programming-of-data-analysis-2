@@ -1,4 +1,3 @@
-
 import streamlit as st
 
 from data_loader import (
@@ -24,7 +23,7 @@ from visualizations import (
 
 st.set_page_config(
     page_title="Hypertension Analytics",
-    page_icon="??",
+    page_icon="🩺",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -66,7 +65,7 @@ except Exception as error:
 # APPLICATION HEADER
 
 st.title(
-    "?? Hypertension Risk Analytics and "
+    "🩺 Hypertension Risk Analytics and "
     "Decision-Support Application"
 )
 
@@ -110,7 +109,7 @@ st.divider()
 
 st.caption(
     """
-    CMP7005 ? Programming for Data Analysis
+    CMP7005 - Programming for Data Analysis
 
     Limitations: Results depend on the quality and
     representativeness of the supplied dataset.
