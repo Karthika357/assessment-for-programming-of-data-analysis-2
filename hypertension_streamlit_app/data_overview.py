@@ -59,7 +59,7 @@ def show_data_overview(df):
     st.divider()
 
 
-    # Gender and Hypertension Distribution
+    # Gender and target distribution
     st.subheader("Population Characteristics")
     
     left, right = st.columns(2)
@@ -79,17 +79,8 @@ def show_data_overview(df):
             gender,
             names="Gender",
             values="Records",
-            title="Gender Distribution",
-            hole=0
-        )
-    
-        fig.update_traces(
-            textposition="inside",
-            textinfo="label+percent+value"
-        )
-    
-        fig.update_layout(
-            height=400
+            hole=0.45,
+            title="Gender Distribution"
         )
     
         st.plotly_chart(
@@ -107,28 +98,20 @@ def show_data_overview(df):
     
         target.columns = ["Label", "Records"]
     
-        fig = px.pie(
+        fig = px.bar(
             target,
-            names="Label",
-            values="Records",
-            title="Hypertension Status Distribution",
-            hole=0
-        )
-    
-        fig.update_traces(
-            textposition="inside",
-            textinfo="label+percent+value"
-        )
-    
-        fig.update_layout(
-            height=400
+            x="Label",
+            y="Records",
+            color="Label",
+            text="Records",
+            title="Hypertension Label Distribution"
         )
     
         st.plotly_chart(
             fig,
             use_container_width=True
         )
-
+    
     # Age distribution
     st.subheader("Age Distribution")
 
