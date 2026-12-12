@@ -49,7 +49,7 @@ def show_data_overview(df):
 
     if df["Age"].notna().any():
         age_range = (
-            f"{df['Age'].min():.0f}?"
+            f"{df['Age'].min():.0f} - "
             f"{df['Age'].max():.0f}"
         )
     else:
