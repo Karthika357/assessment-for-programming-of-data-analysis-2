@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -59,54 +58,72 @@ def show_data_overview(df):
 
     st.divider()
 
-    # Gender and target distribution
+
+    # Gender and Hypertension Distribution
     st.subheader("Population Characteristics")
-
+    
     left, right = st.columns(2)
-
+    
     with left:
-
+    
         gender = (
             df["Gender"]
             .fillna("Not recorded")
             .value_counts()
             .reset_index()
         )
-
+    
         gender.columns = ["Gender", "Records"]
-
+    
         fig = px.pie(
             gender,
             names="Gender",
             values="Records",
-            hole=0.45,
-            title="Gender Distribution"
+            title="Gender Distribution",
+            hole=0
         )
-
+    
+        fig.update_traces(
+            textposition="inside",
+            textinfo="label+percent+value"
+        )
+    
+        fig.update_layout(
+            height=400
+        )
+    
         st.plotly_chart(
             fig,
             use_container_width=True
         )
-
+    
     with right:
-
+    
         target = (
             df["Hypertension"]
             .value_counts()
             .reset_index()
         )
-
+    
         target.columns = ["Label", "Records"]
-
-        fig = px.bar(
+    
+        fig = px.pie(
             target,
-            x="Label",
-            y="Records",
-            color="Label",
-            text="Records",
-            title="Hypertension Label Distribution"
+            names="Label",
+            values="Records",
+            title="Hypertension Status Distribution",
+            hole=0
         )
-
+    
+        fig.update_traces(
+            textposition="inside",
+            textinfo="label+percent+value"
+        )
+    
+        fig.update_layout(
+            height=400
+        )
+    
         st.plotly_chart(
             fig,
             use_container_width=True
