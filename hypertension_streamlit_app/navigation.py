@@ -1,10 +1,9 @@
-
 import streamlit as st
 
 
 def render_sidebar(df):
 
-    st.sidebar.title("?? Hypertension Analytics")
+    st.sidebar.title("🩺 Hypertension Analytics")
 
     st.sidebar.caption(
         "Population Health Dashboard"
